@@ -4,7 +4,7 @@ import mqtt from 'mqtt'
 // Configuración por variables de entorno de Vite (se fijan al compilar). Ver .env.example
 const env = import.meta.env
 const BASE = (env.VITE_NODERED_URL ?? 'http://10.6.29.51:1880').replace(/\/$/, '') // '' = sin API REST
-const BROKER = env.VITE_MQTT_URL ?? 'wss://test.mosquitto.org:8081'
+const BROKER = env.VITE_MQTT_URL ?? 'wss://broker.hivemq.com:8884/mqtt'
 const PREFIX = env.VITE_MQTT_PREFIX ?? 'smartcare/petstation'
 const MQTT_AUTH = env.VITE_MQTT_USER ? { username: env.VITE_MQTT_USER, password: env.VITE_MQTT_PASS } : {}
 // Una página https no puede llamar a un http:// (contenido mixto) ni a una IP de la red local desde fuera
